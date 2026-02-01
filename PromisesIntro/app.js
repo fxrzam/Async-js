@@ -79,28 +79,45 @@ const fakeRequestPromise = (url) => {
 
 // THE CLEANEST OPTION WITH THEN/CATCH
 // RETURN A PROMISE FROM .THEN() CALLBACK SO WE CAN CHAIN!
+// fakeRequestPromise('yelp.com/api/coffee/page1')
+//     .then((data) => {
+//         console.log("IT WORKED!!!!!! (page1)")
+//         console.log(data)
+//         return fakeRequestPromise('yelp.com/api/coffee/page2')
+//     })
+//     .then((data) => {
+//         console.log("IT WORKED!!!!!! (page2)")
+//         console.log(data)
+//         return fakeRequestPromise('yelp.com/api/coffee/page3')
+//     })
+//     .then((data) => {
+//         console.log("IT WORKED!!!!!! (page3)")
+//         console.log(data)
+//     })
+//     .catch((err) => {
+//         console.log("OH NO, A REQUEST FAILED!!!")
+//         console.log(err)
+//     })
+
+
+
 fakeRequestPromise('yelp.com/api/coffee/page1')
-    .then((data) => {
-        console.log("IT WORKED!!!!!! (page1)")
+    .then((data)=>{
         console.log(data)
-        return fakeRequestPromise('yelp.com/api/coffee/page2')
+        console.log('it worked page 2')
+        return fakeRequestPromise('yelp.com/api/coffee/page1')
     })
-    .then((data) => {
-        console.log("IT WORKED!!!!!! (page2)")
+        .then((data)=>{
         console.log(data)
+        console.log('it worked page 3')
         return fakeRequestPromise('yelp.com/api/coffee/page3')
     })
-    .then((data) => {
-        console.log("IT WORKED!!!!!! (page3)")
+        .then((data)=>{
         console.log(data)
+        console.log('it worked page 4')
+        return fakeRequestPromise('yelp.com/api/coffee/page4')
     })
-    .catch((err) => {
-        console.log("OH NO, A REQUEST FAILED!!!")
+    .catch((err)=>{
+        console.log('oh no there was an error in one of the pages')
         console.log(err)
     })
-
-
-
-
-
-
